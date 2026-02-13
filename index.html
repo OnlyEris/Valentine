@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stiker Love Valentine</title>
+
+<style>
+    body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: url("bg.jpg") no-repeat center center/cover;
+        font-family: 'Arial Black', Arial, sans-serif;
+        overflow: hidden;
+    }
+
+    h1 {
+        color: #fff;
+        font-size: 2.8em;
+        margin-bottom: 30px;
+        text-shadow: 3px 3px 8px rgba(0,0,0,0.7);
+    }
+    
+    .love-sticker {
+        font-size: 12em;
+        cursor: pointer;
+        position: relative;
+        transition: all 0.3s ease;
+        color: #ec077d;
+        text-shadow: 4px 4px 8px rgba(0, 0, 0, 0.4);
+        filter: drop-shadow(0 10px 20px rgba(255,20,147,0.6));
+        z-index: 10;
+    }
+
+    .love-sticker:hover {
+        transform: scale(1.15) rotate(5deg);
+        filter: drop-shadow(0 15px 30px rgba(255,20,147,0.8));
+    }
+
+    .love-sticker:hover::before {
+        content: '';
+        position: absolute;
+        inset: -20px;
+        background: radial-gradient(circle, rgba(255, 0, 187, 0.6) 0%, transparent 70%);
+        border-radius: 50%;
+        animation: glow 1.5s ease-in-out infinite alternate;
+        z-index: -1;
+    }
+
+    @keyframes glow {
+        0% { opacity: 0.5; transform: scale(1); }
+        100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.7);
+        backdrop-filter: blur(8px);
+        z-index: 999;
+    }
+
+    .popup {
+        display: none;
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        z-index: 1000;
+        animation: unfold 0.8s cubic-bezier(0.68,-0.55,0.265,1.55);
+        text-align: center;
+    }
+
+    @keyframes unfold {
+        from {
+            transform: translate(-50%, -50%) scale(0) rotateY(90deg);
+            opacity: 0;
+        }
+        to {
+            transform: translate(-50%, -50%) scale(1) rotateY(0);
+            opacity: 1;
+        }
+    }
+
+    .card-img {
+        width: 700px;
+        max-width: 90vw;
+        border-radius: 20px;
+        box-shadow: 0 25px 50px rgba(0,0,0,0.6);
+    }
+
+    .close {
+        margin-top: 15px;
+        padding: 12px 30px;
+        border: none;
+        border-radius: 30px;
+        background: linear-gradient(45deg,#e91e63,#f06292);
+        color: white;
+        font-size: 1.1em;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .close:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 8px 25px rgba(233,30,99,0.6);
+    }
+</style>
+</head>
+
+<body>
+
+<h1>Happy Valentine's Day Nares</h1>
+
+<div class="love-sticker" onclick="openPopup()">❤︎</div>
+
+<div id="overlay" class="overlay" onclick="closePopup()"></div>
+
+<div id="popup" class="popup">
+    <img src="card.jpg" class="card-img">
+    <br>
+    <button class="close" onclick="closePopup()">💌 Tutup</button>
+</div>
+
+<script>
+function openPopup(){
+    document.getElementById('popup').style.display='block';
+    document.getElementById('overlay').style.display='block';
+    document.querySelector('.love-sticker').style.transform='scale(1.3) rotate(10deg)';
+}
+
+function closePopup(){
+    document.getElementById('popup').style.display='none';
+    document.getElementById('overlay').style.display='none';
+    document.querySelector('.love-sticker').style.transform='';
+}
+</script>
+
+</body>
+</html>
